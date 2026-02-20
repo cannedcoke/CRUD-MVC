@@ -1,0 +1,68 @@
+<div class="max-w-4xl mx-auto">
+  
+  <form id="user-data" class="bg-white p-6 rounded shadow mb-6">
+    <div class="mb-1">
+      <label class="block mb-1">Tema</label>
+      <input 
+        type="text" 
+        id="subject" 
+        required
+        class="w-full p-2 border rounded"
+      >
+    </div>
+
+    <div class="mb-4">
+      <label class="block mb-2">Link</label>
+      <input 
+        type="text" 
+        id="url" 
+        required
+        class="w-full p-2 border rounded"
+      >
+    </div>
+
+    <button 
+      type="submit"
+      class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+    >
+      Añadir Tema
+    </button>
+  </form>
+
+  <div class="bg-white rounded shadow overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-white">
+        <tr>
+          <th class="p-5 text-left">Votos</th>
+          <th class="p-3 text-left">Tema</th>
+          <th class="p-3 text-left">Enlace</th>
+          <th class="p-3 text-right">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each records}}
+        <tr class="border-t hover:bg-gray-100">
+          <td class="p-3">
+            <span class="bg-green-100 px-5 py-1 rounded-full font-bold">
+              {{votos}}
+            </span>
+          </td>
+          <td class="p-3">{{tema}}</td>
+          <td class="p-3">
+            <a href="{{enlace}}" target="_blank" class="text-blue-500 hover:underline">
+              {{enlace}}
+            </a>
+          </td>
+          <td class="p-3 text-right">
+            <button class="btn-vote bg-green-500 text-white px-2 py-1 rounded-full mr-5" data-id="{{id}}">+1</button>
+            <button class="btn-delete bg-red-500 text-white px-2 py-1 rounded-full mr-5" data-id="{{id}}">-1</button>
+            <button class="btn-edit bg-blue-500 text-white px-5 py-1 rounded" data-id="{{id}}">Editar</button>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="/js/form.js"></script>
